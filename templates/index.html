@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .grid-day {
+                --intensity: 40%;
+                width: 10px;
+                height: 10px;
+                background-color: color-mix(in srgb, green var(--intensity), white);
+            }
+        </style>
+    </head>
+    <body>
+        <table>
+            <tbody>
+                {% for y in range(grid_height) %}
+                    <tr>
+                        {% for x in range(grid_width) %}
+                            {% set i = x * grid_height + y %}
+                            {% set intensity = grid_data[i] / max_day * 100 %}
+
+                            <td>
+                                <div class="grid-day" style="--intensity: {{ intensity }}%"></div>
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </body>
+</html>

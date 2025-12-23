@@ -1,0 +1,6 @@
+[project]
+name = "GitBored"
+version = "0.1.0"
+dependencies = [
+    "fastapi[standard] == 0.126.0",
+]
